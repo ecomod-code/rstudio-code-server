@@ -103,6 +103,13 @@ Type=oneshot
 User=${SYNC_USER}
 Nice=10
 IOSchedulingClass=idle
+# Cap the upload chunk size. The client aims for ~60 s per chunk and scales
+# up on a fast link, which makes the AcademicCloud nginx reject the request
+# with 413 Request Entity Too Large, so files above ~1 GB never sync. 100 MB
+# is what the server itself advertises as files.chunked_upload.max_size.
+Environment=OWNCLOUD_CHUNK_SIZE=10485760
+Environment=OWNCLOUD_MIN_CHUNK_SIZE=1048576
+Environment=OWNCLOUD_MAX_CHUNK_SIZE=104857600
 ExecStart=/usr/bin/nextcloudcmd -n --non-interactive --path "${NC_REMOTE_PATH}" "${LOCAL_DIR}" "${NC_URL}"
 EOF
 

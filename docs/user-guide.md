@@ -30,7 +30,7 @@ You never need to open `/opt` to use the software: you just put its path into yo
 
 Nothing is backed up. If the server fails or is deleted, all your files are lost. Protect your work like this:
 
-- **Nextcloud sync (optional):** the folder `~/RStudio-Server` can sync both ways with a folder of the same name in your Nextcloud, every 15 minutes. I set this up for you. Follow [Syncing your RStudio Server with Nextcloud](nextcloud-sync.md), which explains how to create the folder and an app password and send them to me. This is a sync, not a backup: a file you delete on one side is deleted on the other side too.
+- **Nextcloud sync (optional):** the folder `~/RStudio-Server` can sync both ways with a folder of the same name in your Nextcloud, every 15 minutes. I set this up for you. Follow [Syncing your RStudio Server with Nextcloud](nextcloud-sync.md), which explains how to create the folder and an app password and send them to me. This is a sync, not a backup: a file you delete on one side is deleted on the other side too. **Use this for data exchange**, do not put your git repositories here. 
 - **Git:** push your code to GitHub/GitLab regularly.
 
 Everything outside `~/RStudio-Server` stays only on the server.

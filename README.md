@@ -201,10 +201,16 @@ These directories are not part of the Git repo.
 
 `scripts/setup-nextcloud-sync.sh` syncs one folder of the user's Nextcloud (default `/RStudio-Server`) two-way into `volumes/workspace/RStudio-Server`, i.e. `~/RStudio-Server` in RStudio and VS Code. It runs every 15 minutes via a systemd timer.
 
-Enable it on a running server (prompts for instance URL, app username and app password; re-run to change them):
+Enable it on a running server (prompts for instance URL, app username and app password):
 
 ```
 ./scripts/setup-nextcloud-sync.sh
+```
+
+Re-run the same command to roll out changes to the sync unit: instance URL and remote folder come from the installed unit, username and app password from `~/.netrc`. Interactively it asks for username and app password with the current ones as defaults, so a re-run can also change them; without a terminal it reuses them as they are. To switch to another instance, pass it explicitly:
+
+```
+NC_URL=https://<inst>.academiccloud.de ./scripts/setup-nextcloud-sync.sh
 ```
 
 Operate it:

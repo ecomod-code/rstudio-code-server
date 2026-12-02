@@ -68,15 +68,25 @@ reticulate::import("natcap.invest")$`__version__`
 
 ## NetLogo
 
-Three versions are installed under `/opt/netlogo/`: `6.2.1`, `6.4.0` and `7.0.4`. They run headless only; there is no NetLogo GUI. Use them from R via nlrx, for example:
+Three versions are installed under `/opt/netlogo/`: `6.2.1`, `6.4.0` and `7.0.4`. They run headless only; there is no NetLogo GUI. Use them from R via nlrx. The preinstalled nlrx 0.5 works with NetLogo 7 models (`.nlogox`):
 
 ```r
 library(nlrx)
-nl <- nl(nlversion = "6.4.0",
-         nlpath    = "/opt/netlogo/6.4.0",
-         modelpath = "~/my-model/model.nlogo",
+nl <- nl(nlversion = "7.0.4",
+         nlpath    = "/opt/netlogo/7.0.4",
+         modelpath = "~/my-model/model.nlogox",
          jvmmem    = 4096)
 ```
+
+### NetLogo 6 models
+
+nlrx 0.5 refuses NetLogo 6 models (`.nlogo`) and suggests upgrading NetLogo or downgrading nlrx. To keep running a NetLogo 6 model, install nlrx 0.4.6 once into your own R library:
+
+```r
+remotes::install_version("nlrx", version = "0.4.6")
+```
+
+Then use `nlversion = "6.2.1"` or `"6.4.0"` with the matching `nlpath`. Your copy lives in `~/R` and survives server updates; it takes precedence over the preinstalled nlrx until you remove it with `remove.packages("nlrx")`.
 
 ## NetVest (EFForTS-ABM + InVEST Habitat Quality)
 
